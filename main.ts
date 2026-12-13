@@ -5,7 +5,10 @@
 // (terrain costs, cover, flanking, counterattacks, abilities) resolves
 // complete battles without a browser.
 
-import { writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDossier, type DossierCaps } from "./vendor/makefun-game.ts";
 
 type Terrain = { cost: number; def: number; rng: number };
 const TERRAIN: Record<string, Terrain> = {
@@ -174,5 +177,26 @@ const dossier = {
   },
   howToPlay: "Open game/index.html. Click a unit, click a blue tile to move, click a red-ringed enemy to attack. Cleric mends wounded allies. End turn when done.",
 };
-writeFileSync(new URL("./dossier.json", import.meta.url), JSON.stringify(dossier, null, 2) + "\n");
+// Hand the game in: copy game/ and screenshots/ to the output directory
+// (MAKEFUN_OUTPUT_DIR outside the grader, /output inside it) and write the
+// judge's dossier.json with the vendored library, byte for byte as the gate
+// rebuilds it. The design summary above stays in this file as documentation
+// of the balance simulation; only game/, screenshots/ and dossier.json go out.
+const here = fileURLToPath(new URL(".", import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(out, { recursive: true });
+cpSync(join(here, "game"), join(out, "game"), { recursive: true });
+mkdirSync(join(out, "screenshots"), { recursive: true });
+if (existsSync(join(here, "screenshots"))) {
+  cpSync(join(here, "screenshots"), join(out, "screenshots"), { recursive: true });
+}
+const caps: DossierCaps = {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
+};
+writeFileSync(join(out, "dossier.json"), buildDossier(out, caps));
+void dossier;
 console.log("dossier.json written:", sims.map((s) => `${s.map}: ${s.winner} in ${s.rounds} rounds`).join(" | "));

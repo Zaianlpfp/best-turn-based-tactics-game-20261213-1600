@@ -1,8 +1,8 @@
 # Emberfall Tactics — Hold the Last Bridge
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-best--turn--based--tactics--game-orange)](https://make.fun/bounties/best-turn-based-tactics-game-20261213-1600)
-[![genre](https://img.shields.io/badge/genre-turn--based%20tactics-blue)](https://make.fun/bounties/best-turn-based-tactics-game-20261213-1600)
-[![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+[![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Zaianlpfp/best-turn-based-tactics-game-20261213-1600/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Zaianlpfp/best-turn-based-tactics-game-20261213-1600/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 
 A complete turn-based tactics game in a single static HTML file. Command a
 five-hero warband — knight, archer, mage, cleric, rider — against brutes,
