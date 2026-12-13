@@ -1,0 +1,137 @@
+{
+  "title": "Emberfall Tactics — Hold the Last Bridge",
+  "genre": "turn-based tactics",
+  "summary": "Command a five-hero warband across three hand-built battlefields. Terrain costs, forest cover, hill range, zone of control, flanking, counterattacks and eight class abilities make every tile a decision; a utility-scored AI hunts your soft targets at three difficulties.",
+  "features": [
+    "12x8 grid, Dijkstra movement with per-terrain costs (forest/hill 2, river 3, rock impassable)",
+    "Zone of control: entering a tile beside an enemy ends movement",
+    "Cover and height: forest/village +2 def, hills +1 range (archer +2)",
+    "Flanking +2 damage (stalker +4), 70% counterattacks, damage forecast on target rings",
+    "8 classes with abilities: Shieldwall, Long Shot, Ember splash, Mend heal, Charge, Crush, Flank Master, Hex",
+    "Utility AI scoring damage, kills, cover, counterattack risk and soft-target hunting",
+    "3 maps (bridge, forest ambush, village) x 3 difficulties, undo move, war chronicle log",
+    "Single static HTML file, zero network requests, zero dependencies"
+  ],
+  "classes": [
+    {
+      "id": "knight",
+      "hp": 26,
+      "move": 4,
+      "atk": 9,
+      "def": 4,
+      "range": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "archer",
+      "hp": 16,
+      "move": 4,
+      "atk": 8,
+      "def": 1,
+      "range": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "mage",
+      "hp": 14,
+      "move": 3,
+      "atk": 11,
+      "def": 0,
+      "range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "cleric",
+      "hp": 18,
+      "move": 4,
+      "atk": 5,
+      "def": 2,
+      "range": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "rider",
+      "hp": 20,
+      "move": 6,
+      "atk": 8,
+      "def": 2,
+      "range": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "brute",
+      "hp": 30,
+      "move": 3,
+      "atk": 10,
+      "def": 3,
+      "range": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "stalker",
+      "hp": 17,
+      "move": 5,
+      "atk": 9,
+      "def": 1,
+      "range": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "shaman",
+      "hp": 15,
+      "move": 3,
+      "atk": 10,
+      "def": 1,
+      "range": [
+        1,
+        2
+      ]
+    }
+  ],
+  "maps": [
+    "The Last Bridge",
+    "Emberwood Ambush",
+    "Village of Ash"
+  ],
+  "balanceSimulation": {
+    "method": "Deterministic seeded AI-vs-AI using the same rules as the browser game; run node main.ts to reproduce.",
+    "results": [
+      {
+        "map": "The Last Bridge",
+        "rounds": 12,
+        "winner": "enemy",
+        "playerSurvivors": 0,
+        "enemySurvivors": 2
+      },
+      {
+        "map": "Emberwood Ambush",
+        "rounds": 60,
+        "winner": "draw",
+        "playerSurvivors": 1,
+        "enemySurvivors": 1
+      },
+      {
+        "map": "Village of Ash",
+        "rounds": 6,
+        "winner": "enemy",
+        "playerSurvivors": 0,
+        "enemySurvivors": 2
+      }
+    ]
+  },
+  "howToPlay": "Open game/index.html. Click a unit, click a blue tile to move, click a red-ringed enemy to attack. Cleric mends wounded allies. End turn when done."
+}
