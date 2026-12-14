@@ -6,7 +6,9 @@
 
 A complete turn-based tactics game in a single static HTML file. Command a
 five-hero warband — knight, archer, mage, cleric, rider — against brutes,
-stalkers and shamans across three hand-built battlefields.
+stalkers and shamans across a three-battle campaign. Painted battlefields,
+drawn character sprites, animated combat with particles and synthesized
+sound — no assets, no server, zero network requests.
 
 **Play:** open [`game/index.html`](./game/index.html) in any browser. No
 server, no build step, zero network requests.
@@ -26,8 +28,17 @@ server, no build step, zero network requests.
 - **Flanking & counterattacks** — attacking with an ally adjacent to the
   target adds +2 damage (stalker +4); defenders strike back at 70%.
   Red target rings show the exact damage forecast before you commit.
-- **Eight classes, eight abilities** — Shieldwall, Long Shot, Ember splash,
-  Mend, Charge, Crush, Flank Master, Hex.
+- **Active hero abilities with cooldowns** — Shieldwall taunt, Piercing
+  Shot through cover, Fireball splash, Mass Mend, Trample dash; enemy
+  Crush / Flank Master / Hex passives.
+- **Enemy intent telegraphs** — every enemy shows who it hunts (☠ = lethal
+  next turn), so you plan around the AI instead of guessing.
+- **Morale & reinforcements** — kills and holding the bridge raise morale
+  (+1 atk at 75+); enemy waves arrive round 5.
+- **Combat forecast card** — exact damage, counterattack and kill outcome
+  before you commit, plus a hover path preview.
+- **Campaign** — three maps with star ratings saved between sessions,
+  victory debriefs, keyboard shortcuts (1–5 select, Space end turn).
 - **Utility-scored AI** — enemies weigh damage, kills, cover, counterattack
   risk and soft-target hunting (your cleric and mage are priority prey).
   Three difficulties from blundering Squire to ruthless Warlord.
