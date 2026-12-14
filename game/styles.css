@@ -1,11 +1,11 @@
-/* Tidebound Command — page shell. The whole game UI is drawn on one
+/* Glowcap Command — page shell. The whole game UI is drawn on one
    1280x800 canvas so board, turn-order strip, forecast card and hint bar
    always compose identically, in a browser tab or a screenshot. */
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
   padding: 0;
-  background: #0a1622;
+  background: #12071f;
   min-height: 100vh;
 }
 #stage {

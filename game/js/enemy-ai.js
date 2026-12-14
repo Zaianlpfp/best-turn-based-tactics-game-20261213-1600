@@ -1,9 +1,9 @@
-/* enemy-ai.js — how the tide-raiders think.
-   planEnemyTurn scores every reachable tile × every attackable target
+/* enemy-ai.js — how the crystal beetles think.
+   planEnemyTurn scores every reachable tile \u00d7 every attackable target
    with the same forecast the player sees, so the AI is strong for
-   legible reasons: it takes kills, hunts your Medic and Stormcaller,
-   keeps cover, and Divers seek water while everyone else avoids ending
-   a turn Wet next to Ivo. enemyIntent exposes the plan as a telegraph. */
+   legible reasons: it takes kills, hunts your Honeycap and Sparkcap,
+   keeps cover, and Skitters seek mycelium while everyone else avoids
+   ending a turn SPORED next to Lux. enemyIntent is the telegraph. */
 window.TB = window.TB || {};
 
 TB.scoreEnemyAction = function scoreEnemyAction(state, unit, dest, target) {
@@ -19,7 +19,7 @@ TB.scoreEnemyAction = function scoreEnemyAction(state, unit, dest, target) {
     else {
       score -= 10;
       var stormAlive = heroes.some(function (h) { return h.cls === "storm"; });
-      if (stormAlive) score -= 12; /* do not gift Ivo a Wet target */
+      if (stormAlive) score -= 12; /* do not gift Lux a SPORED target */
     }
   }
   if (target) {
@@ -35,7 +35,7 @@ TB.scoreEnemyAction = function scoreEnemyAction(state, unit, dest, target) {
     if (f.counter) score -= f.counter.dmg * (f.counter.hit / 100) * 2.2;
     score += (target.maxHp - target.hp) * 0.35;
   }
-  if (state.difficulty === "Floodlord") score *= 1.15;
+  if (state.difficulty === "Rotlord") score *= 1.15;
   return score;
 };
 
@@ -44,7 +44,7 @@ TB.planEnemyTurn = function planEnemyTurn(state, unit) {
   var targets = state.units.filter(function (e) {
     return e.hp > 0 && !e.rescued && (e.side === "hero" || e.side === "citizen");
   });
-  var noise = state.difficulty === "Squire" ? 26 : state.difficulty === "Floodlord" ? 1.5 : 7;
+  var noise = state.difficulty === "Sprout" ? 26 : state.difficulty === "Rotlord" ? 1.5 : 7;
   var best = null;
   range.forEach(function (dest) {
     var reachable = targets.filter(function (t) {

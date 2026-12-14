@@ -1,9 +1,9 @@
 /* input-orders.js — mouse and keyboard orders.
-   Click a warden to select (blue outlines = move range), click a blue
+   Click a glowcap to select (cyan outlines = move range), click a cyan
    tile to move (yellow arrow previews the path), click a red-bracketed
-   raider to attack with the forecast you already saw. Ability button
+   beetle to attack with the forecast you already saw. Ability button
    arms the ★ power, then click its violet-bracketed target.
-   Keys: Tab cycle wardens · 1–5 select · A ability · Enter confirm
+   Keys: Tab cycle glowcaps · 1–5 select · A ability · Enter confirm
    attack · E end turn · U undo · Esc cancel · M mute. */
 window.TB = window.TB || {};
 
@@ -37,7 +37,7 @@ TB.handleClick = function handleClick(state, x, y, api) {
     }
     if (selectedHero.cls === "keeper") { api.useAbilityOn(selectedHero, null); return; }
     state.abilityArmed = false;
-    state.hint = "Ability cancelled. Click a red-bracketed raider to attack, or Wait.";
+    state.hint = "Ability cancelled. Click a red-bracketed beetle to attack, or Wait.";
     return;
   }
   if (clicked && clicked.side === "hero") {
@@ -50,7 +50,7 @@ TB.handleClick = function handleClick(state, x, y, api) {
     if (selectedHero && TB.attackableTargets(state, selectedHero).some(function (t) { return t.id === clicked.id; })) {
       api.attackWith(selectedHero, clicked);
     } else if (selectedHero) {
-      state.hint = clicked.name + " is out of " + selectedHero.name + "'s range — move into the blue outlines first, or check the forecast.";
+      state.hint = clicked.name + " is out of " + selectedHero.name + "'s range — move into the cyan outlines first, or check the forecast.";
       TB.playSound(state, "click");
     } else {
       api.selectUnit(clicked);
@@ -58,7 +58,7 @@ TB.handleClick = function handleClick(state, x, y, api) {
     return;
   }
   if (clicked && clicked.side === "citizen") {
-    state.hint = "End a warden's move beside " + clicked.name + " to rescue them.";
+    state.hint = "End a glowcap's move beside " + clicked.name + " to rescue them.";
     return;
   }
   if (selectedHero && !selectedHero.moved && state.moveRange) {
@@ -106,7 +106,7 @@ TB.handleKey = function handleKey(state, key, api) {
   else if (key === "Escape") {
     state.abilityArmed = false;
     state.forecastTargetId = null;
-    state.hint = "Cancelled. Click a warden to give orders.";
+    state.hint = "Cancelled. Click a glowcap to give orders.";
   } else if (key === "Enter") {
     var selected = state.selectedId ? TB.unitById(state, state.selectedId) : null;
     var target = state.forecastTargetId ? TB.unitById(state, state.forecastTargetId) : null;

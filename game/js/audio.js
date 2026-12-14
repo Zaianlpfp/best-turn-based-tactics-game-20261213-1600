@@ -1,6 +1,6 @@
 /* audio.js — synthesized WebAudio feedback. No audio files, no network.
-   Short blips for select/move/hit/miss, a crackle for lightning, a low
-   swell for the tide. Everything respects the mute toggle. */
+   Short blips for select/move/hit/miss, a crackle for bloomshock, a low
+   swell for the spore creep. Everything respects the mute toggle. */
 window.TB = window.TB || {};
 
 TB.audioCtx = null;
